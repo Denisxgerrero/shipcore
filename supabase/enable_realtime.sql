@@ -1,0 +1,14 @@
+ALTER TABLE pedidos REPLICA IDENTITY FULL;
+ALTER TABLE clientes REPLICA IDENTITY FULL;
+ALTER TABLE listas_entrega REPLICA IDENTITY FULL;
+ALTER TABLE lista_entrega_pedidos REPLICA IDENTITY FULL;
+ALTER TABLE historial_estados REPLICA IDENTITY FULL;
+ALTER TABLE categorias REPLICA IDENTITY FULL;
+ALTER TABLE repartidores REPLICA IDENTITY FULL;
+ALTER PUBLICATION supabase_realtime ADD TABLE pedidos;
+ALTER PUBLICATION supabase_realtime ADD TABLE clientes;
+ALTER PUBLICATION supabase_realtime ADD TABLE listas_entrega;
+ALTER PUBLICATION supabase_realtime ADD TABLE lista_entrega_pedidos;
+ALTER PUBLICATION supabase_realtime ADD TABLE historial_estados;
+ALTER PUBLICATION supabase_realtime ADD TABLE categorias;
+ALTER PUBLICATION supabase_realtime ADD TABLE repartidores;

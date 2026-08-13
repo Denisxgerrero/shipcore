@@ -1,0 +1,19 @@
+<svg width="1200" height="430" viewBox="0 0 1200 430" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="430" fill="#F8FAFC"/>
+  <g fill="#0F2A44">
+    <path d="M42 166L118 90V136H314V196H118V242L42 166Z"/>
+    <rect x="118" y="136" width="256" height="60" rx="4"/>
+  </g>
+  <text x="132" y="218"
+        fill="#0F2A44"
+        font-family="Arial Black, Arial, Helvetica, sans-serif"
+        font-size="205"
+        font-weight="900"
+        letter-spacing="-18">PRIME</text>
+  <text x="152" y="337"
+        fill="#F5B400"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="78"
+        font-weight="700"
+        letter-spacing="-1">VALUE &amp; LOGISTICS</text>
+</svg>

@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media print {
+  @page { margin: 2mm; }
+  body * { visibility: hidden !important; }
+  #etiqueta-print, #etiqueta-print * { visibility: visible !important; }
+  #etiqueta-print {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    background: white !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  #etiqueta-print .qr-lote-grid {
+    display: grid !important;
+    grid-template-columns: repeat(8, 15mm) !important;
+    gap: 2mm !important;
+    align-items: start !important;
+  }
+  #etiqueta-print .qr-lote-card {
+    width: 15mm !important;
+    height: 30mm !important;
+    padding: 1mm !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 1.5mm !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  #etiqueta-print .qr-lote-svg {
+    width: 13mm !important;
+    height: 13mm !important;
+  }
+  #etiqueta-print .qr-lote-tracking {
+    font-size: 4.2pt !important;
+    margin-top: 0.8mm !important;
+    line-height: 1.05 !important;
+    max-width: 13mm !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+  }
+  #etiqueta-print .qr-mini-card {
+    width: 15mm !important;
+    height: 30mm !important;
+    padding: 1mm !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 1.5mm !important;
+  }
+  #etiqueta-print .qr-mini-svg {
+    width: 13mm !important;
+    height: 13mm !important;
+  }
+  #etiqueta-print .qr-mini-code {
+    font-size: 4.2pt !important;
+    margin-top: 0.8mm !important;
+    line-height: 1.05 !important;
+    max-width: 13mm !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+  }
+  .no-print { display: none !important; }
+  button { display: none !important; }
+}
+
+/* Prime Value light theme override.
+   The app uses Tailwind utility classes throughout; these global overrides let us
+   re-skin every module without touching business logic or role flows. */
+:root {
+  --prime-navy: #082a44;
+  --prime-navy-soft: #0b466b;
+  --prime-gold: #f5b400;
+  --prime-green: #20c465;
+  --prime-page: #f5f7fa;
+  --prime-card: #ffffff;
+  --prime-line: #d9e4ec;
+  --prime-muted: #62758a;
+  --prime-soft: #eef4f8;
+}
+
+body {
+  background: var(--prime-page) !important;
+  color: var(--prime-navy) !important;
+}
+
+[class*="bg-slate-950"],
+[class*="bg-slate-900"] {
+  background-color: var(--prime-page) !important;
+}
+
+[class*="bg-slate-900/95"],
+[class*="bg-slate-800"],
+[class*="bg-slate-800/"],
+[class*="bg-slate-700"] {
+  background-color: var(--prime-card) !important;
+}
+
+[class*="bg-slate-600"],
+[class*="bg-slate-500"] {
+  background-color: var(--prime-soft) !important;
+}
+
+[class*="border-slate-900"],
+[class*="border-slate-800"],
+[class*="border-slate-700"],
+[class*="border-slate-600"] {
+  border-color: var(--prime-line) !important;
+}
+
+[class*="text-white"],
+[class*="text-slate-100"],
+[class*="text-slate-200"] {
+  color: var(--prime-navy) !important;
+}
+
+[class*="text-slate-300"],
+[class*="text-slate-400"],
+[class*="text-slate-500"] {
+  color: var(--prime-muted) !important;
+}
+
+[class*="text-blue-400"],
+[class*="text-blue-300"] {
+  color: var(--prime-navy-soft) !important;
+}
+
+[class*="text-yellow-400"],
+[class*="text-yellow-300"] {
+  color: #c28700 !important;
+}
+
+[class*="text-green-400"],
+[class*="text-green-300"] {
+  color: #0a9f52 !important;
+}
+
+input,
+select,
+textarea {
+  background-color: #ffffff !important;
+  color: var(--prime-navy) !important;
+  border-color: var(--prime-line) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8aa0b4 !important;
+}
+
+table tr {
+  background-color: #ffffff !important;
+}
+
+table tr:nth-child(even) {
+  background-color: #f8fbfd !important;
+}
+
+thead tr,
+thead th {
+  background-color: #eef4f8 !important;
+  color: var(--prime-navy-soft) !important;
+}
+
+.shadow-2xl,
+.shadow-xl,
+.shadow-lg {
+  box-shadow: 0 16px 42px rgba(8, 42, 68, 0.08) !important;
+}
+
+[class*="bg-green-500"],
+[class*="bg-green-600"] {
+  background-color: var(--prime-green) !important;
+}
+
+[class*="bg-blue-500"],
+[class*="bg-blue-600"],
+[class*="bg-indigo-500"],
+[class*="bg-indigo-600"] {
+  background-color: var(--prime-navy-soft) !important;
+}
+
+[class*="bg-yellow-500"] {
+  background-color: var(--prime-gold) !important;
+}
+
+/* Solo los botones de fondo solido llevan texto blanco. Los tonos claros
+   (bg-*-50 / 100 / 200) conservan el color que define el componente, si no
+   quedaban letras blancas sobre fondo claro y no se leian. */
+button[class*="bg-green-500"],
+button[class*="bg-green-600"],
+button[class*="bg-green-700"],
+button[class*="bg-blue-500"],
+button[class*="bg-blue-600"],
+button[class*="bg-blue-700"],
+button[class*="bg-indigo-500"],
+button[class*="bg-indigo-600"],
+button[class*="bg-indigo-700"],
+button[class*="bg-red-500"],
+button[class*="bg-red-600"],
+button[class*="bg-red-700"],
+a[class*="bg-green-500"],
+a[class*="bg-green-600"],
+a[class*="bg-blue-500"],
+a[class*="bg-blue-600"],
+a[class*="bg-indigo-500"],
+a[class*="bg-indigo-600"],
+[class*="bg-green-500"] [class*="text-white"],
+[class*="bg-blue-500"] [class*="text-white"],
+[class*="bg-indigo-500"] [class*="text-white"] {
+  color: #ffffff !important;
+}
+
+[class*="bg-red-500"],
+[class*="bg-red-600"] {
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+/* Soft tints for cards, badges and selected panels on the white theme. */
+div[class*="bg-green-500/"],
+span[class*="bg-green-500/"],
+button[class*="bg-green-500/"],
+a[class*="bg-green-500/"] {
+  background-color: #eaf8f0 !important;
+  color: #087a42 !important;
+}
+
+div[class*="bg-blue-500/"],
+span[class*="bg-blue-500/"],
+button[class*="bg-blue-500/"],
+a[class*="bg-blue-500/"],
+div[class*="bg-indigo-500/"],
+span[class*="bg-indigo-500/"],
+button[class*="bg-indigo-500/"],
+a[class*="bg-indigo-500/"] {
+  background-color: #edf5fa !important;
+  color: var(--prime-navy-soft) !important;
+}
+
+div[class*="bg-yellow-500/"],
+span[class*="bg-yellow-500/"],
+button[class*="bg-yellow-500/"],
+a[class*="bg-yellow-500/"] {
+  background-color: #fff7df !important;
+  color: #8a6200 !important;
+}
+
+div[class*="bg-purple-500/"],
+span[class*="bg-purple-500/"],
+button[class*="bg-purple-500/"],
+a[class*="bg-purple-500/"] {
+  background-color: #f3eefb !important;
+  color: #5d4a7a !important;
+}
+
+div[class*="bg-red-500/"],
+span[class*="bg-red-500/"],
+button[class*="bg-red-500/"],
+a[class*="bg-red-500/"] {
+  background-color: #fff0f0 !important;
+  color: #b4232a !important;
+}
+
+[class*="bg-black/"] {
+  background-color: rgba(8, 42, 68, 0.46) !important;
+}
+
+.leaflet-container,
+.leaflet-container * {
+  color: initial;
+}
